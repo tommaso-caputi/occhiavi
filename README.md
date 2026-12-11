@@ -8,6 +8,8 @@ Portachiavi con due occhi animati su un piccolo OLED: li tocchi e cambiano espre
 - **Alimentazione:** LiPo 3,7 V con caricatore TP4056H USB-C e interruttore SS12D00
 - **Dimensioni:** 32 × 56 × 24 mm
 
+![Occhiavi montato](render/render-montato.png)
+
 ## Come si usa
 
 | Gesto | Effetto |
@@ -23,6 +25,28 @@ Portachiavi con due occhi animati su un piccolo OLED: li tocchi e cambiano espre
 - `debug_display/`: sketch per provare il display.
 - `disegno.html`, `disegno-32x56.html`: disegni quotati per montarlo su millefori.
 - `pcb/`: le due basette (fronte e retro) in KiCad, generate da `pcb/genera_pcb.py`.
+- `render/`: scena 3D (three.js), render e video del montaggio.
+
+## Render
+
+| Retro | Esploso |
+|---|---|
+| ![Retro](render/render-retro.png) | ![Esploso](render/render-esploso.png) |
+
+🎬 **[Video del montaggio](render/assemblaggio.mp4)** (36 s): i passi di saldatura in ordine, dai moduli del fronte alla batteria.
+
+Le basette nel 3D sono costruite dai dati di `pcb/genera_pcb.py`; i moduli sono modelli semplificati. Per rifare render e video:
+
+```sh
+cd render
+npm install
+python3 esporta.py
+python3 -m http.server 8765 &
+node cattura.mjs still   # le tre immagini
+node cattura.mjs video   # assemblaggio.mp4 (serve ffmpeg)
+```
+
+Aprendo `http://localhost:8765/scena.html` l'animazione gira dal vivo nel browser.
 
 ## Collegamenti
 

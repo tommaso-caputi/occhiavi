@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Occhiavi 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9ebe8; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  canvas { display: block; }
+  #titolo { position: absolute; left: 44px; top: 34px; color: #1b1f1d; font-size: 30px; font-weight: 600; letter-spacing: .02em; }
+  #titolo span { display: block; font-size: 16px; font-weight: 400; color: #5b625e; margin-top: 4px; letter-spacing: 0; }
+  #passo { position: absolute; left: 44px; bottom: 40px; color: #1b1f1d; font-size: 24px; font-weight: 500; max-width: 70%; }
+  #passo small { display: block; font-size: 16px; color: #5b625e; font-weight: 400; margin-top: 4px; }
+  #barra { position: absolute; left: 44px; right: 44px; bottom: 22px; height: 3px; background: #0001; }
+  #barra i { display: block; height: 100%; width: 0; background: #1d6a4b; }
+  body.still #passo, body.still #barra { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="titolo">Occhiavi<span>portachiavi con occhi animati · PCB v1</span></div>
+<div id="passo"></div>
+<div id="barra"><i></i></div>
+<script type="module" src="./scena.js"></script>
+</body>
+</html>

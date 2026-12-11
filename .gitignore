@@ -9,3 +9,4 @@ fp-info-cache
 pcb/*/drc.txt
 pcb/*/erc.txt
 pcb/*/gerber/
+node_modules/
