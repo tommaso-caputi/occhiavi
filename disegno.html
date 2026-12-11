@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disegno quotato Occhiavi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE technical drawing
+   IDEA a dimensioned workshop sheet, all views at one scale
+   PICTURE the two perfboards and the bottom edge, with real parts
+   COLOUR white sheet, perfboard green, module blue and black
+   TYPE Barlow, close to DIN drawing lettering; LAYOUT three views across, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141615);--ink:light-dark(#171a19,#eceeed);--mute:light-dark(#555c59,#a9b0ad);--rule:light-dark(#cfd4d2,#3a403d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px max(3vw,16px) 48px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:68ch;color:var(--mute)}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+figure{margin:0}
+figcaption{font-weight:600;font-size:18px;border-top:2px solid var(--ink);padding-top:8px}
+svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:6px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+h2{font-size:28px;line-height:1.1;font-weight:600;margin:48px 0 16px}
+.wires{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}
+.wires table{margin:0}.wires td:last-child,.wires th:last-child{text-align:left;white-space:normal;padding-left:16px}
+.wires p{margin-top:16px;color:var(--ink)}
+@media(max-width:600px){.wires{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}.last{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}table{margin-top:0}}
+@media(max-width:600px){.views,.last{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Occhiavi, 40 × 60 × 24 mm</h1>
+<p>Quote in millimetri, viste alla stessa scala. La LiPo è misurata, i moduli hanno le misure tipiche: controlla i tuoi pezzi prima di saldare.</p>
+<div class="views">
+<figure><figcaption>Fronte</figcaption><svg id="front" viewBox="-11 -10 62 74" role="img" aria-label="Fronte: OLED in alto, ESP32-C3 in basso a sinistra, TTP223 in basso a destra"></svg></figure>
+<figure><figcaption>Retro</figcaption><svg id="back" viewBox="-11 -10 62 74" role="img" aria-label="Retro: interruttore in alto a sinistra, TP4056H in basso a destra, batteria tratteggiata dietro la basetta"></svg></figure>
+<div class="last">
+<figure><figcaption>Dal basso, lato USB-C</figcaption><svg id="edge" viewBox="-11 -4 62 33" role="img" aria-label="Spessori: componenti 5, basetta 1,6, vano batteria 11, basetta 1,6, componenti 5"></svg></figure>
+<table><thead><tr><th>Pezzo</th><th>Ingombro in mm</th></tr></thead><tbody>
+<tr><td>OLED 0,96"</td><td>27 × 28 × 5</td></tr>
+<tr><td>ESP32-C3 Super Mini</td><td>18 × 22,5 × 4,5</td></tr>
+<tr><td>TTP223, modulo piccolo</td><td>11 × 15 × 3</td></tr>
+<tr><td>TP4056H USB-C</td><td>17 × 28 × 5</td></tr>
+<tr><td>Interruttore SS12D00</td><td>8,5 × 3,7 × 3,5</td></tr>
+<tr><td>LiPo 1000 mAh</td><td>25 × 55 × 8</td></tr>
+</tbody></table>
+</div></div>
+<h2>Collegamenti</h2>
+<div class="wires">
+<svg id="wire" viewBox="0 0 360 470" role="img" aria-label="Schema: LiPo, TP4056H, interruttore, ESP32-C3, poi OLED e TTP223"></svg>
+<div><table><thead><tr><th>Da</th><th>A</th></tr></thead><tbody>
+<tr><td>LiPo +</td><td>TP4056H B+</td></tr>
+<tr><td>LiPo −</td><td>TP4056H B−</td></tr>
+<tr><td>TP4056H OUT+</td><td>Interruttore, pin centrale</td></tr>
+<tr><td>Interruttore, pin laterale</td><td>ESP32-C3 5V, dai distanziali BAT+</td></tr>
+<tr><td>TP4056H OUT−</td><td>ESP32-C3 GND, dai distanziali GND</td></tr>
+<tr><td>ESP32-C3 3V3</td><td>OLED VCC e TTP223 VCC</td></tr>
+<tr><td>ESP32-C3 GND</td><td>OLED GND e TTP223 GND</td></tr>
+<tr><td>ESP32-C3 GPIO6</td><td>OLED SDA</td></tr>
+<tr><td>ESP32-C3 GPIO7</td><td>OLED SCL</td></tr>
+<tr><td>ESP32-C3 GPIO5</td><td>TTP223 I/O (o SIG)</td></tr>
+</tbody></table>
+<p>Tieni l'interruttore spento ogni volta che colleghi una delle due USB-C. Segui i nomi stampati sui moduli, perché l'ordine dei pin può cambiare, e salda la LiPo per ultima.</p></div>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const R=(x,y,w,h,f,r=.6,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const T=(x,y,s,f='#fff',z=2.7,e='')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="500" text-anchor="middle" fill="${f}" ${e}>${s}</text>`;
+const L=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width=".25" fill="none"/>`;
+const hd=(x1,x2,y,s)=>L(x1,y,x2,y)+L(x1,y-1.2,x1,y+3)+L(x2,y-1.2,x2,y+3)+T((x1+x2)/2,y-1.3,s,'var(--ink)',3.4);
+const vd=(y1,y2,x,s)=>L(x,y1,x,y2)+L(x-1.2,y1,x+3,y1)+L(x-1.2,y2,x+3,y2)+T(x-1.4,(y1+y2)/2,s,'var(--ink)',3.4,`transform="rotate(-90 ${x-1.4} ${(y1+y2)/2})"`);
+const G='#1d6a4b',K='#17191c',B='#1f4fa3',M='#c3c8cc',P=2.54,X=2.22,Y=2.06;
+const board=hx=>{let s=R(0,0,40,60,G,1);
+ for(let r=0;r<23;r++)for(let c=0;c<15;c++)s+=`<circle cx="${X+c*P}" cy="${Y+r*P}" r=".62" fill="#d9b766"/><circle cx="${X+c*P}" cy="${Y+r*P}" r=".3" fill="#10382a"/>`;
+ return s+`<circle cx="${hx}" cy="4" r="2.2" fill="${G}"/><circle cx="${hx}" cy="4" r="1.5" fill="var(--bg)"/>`};
+const joints=pc=>{let s='';for(const c of [0,14])for(const r of [3,4,5,6,17,18,19,20])s+=`<circle cx="${X+c*P}" cy="${Y+r*P}" r="1.05" fill="${c!==pc?M:r<10?'#e5392d':'#0b0c0d'}"/>`;
+ const x=pc?45.8:-5.4;return s+T(x,14.5,'BAT+','var(--ink)')+T(x,50,'GND','var(--ink)')};
+const dims=hd(0,40,-4,'40')+vd(0,60,-4,'60');
+$('front').innerHTML=board(4)+joints(14)
+ +R(6.5,6.2,27,27.8,B)+R(7,10.5,26,18,K,.3)+R(11.5,13.5,6.5,9,'#fff',1.6)+R(22,13.5,6.5,9,'#fff',1.6)+T(20,27,'OLED','#fff',2.6)+T(20,32.3,'27 × 28')
+ +R(4.3,36.5,18,22.5,K)+R(8.8,53.4,9,7.4,M,.8)+T(13.3,44,'ESP32-C3')+T(13.3,48,'18 × 22,5')
+ +R(24.5,37,11,15,B)+T(30,44,'TTP223','#fff',2.6)+T(30,48,'11 × 15','#fff',2.6)+dims;
+$('back').innerHTML=board(36)+joints(0)
+ +R(7.5,2.5,25,55,'none',1.5,'stroke="#fff" stroke-width=".45" stroke-dasharray="1.6 1.1"')
+ +R(9.5,9,8.5,3.7,M,.3)+R(12.5,9.9,3.6,1.9,K,.3)+R(8.4,13.6,19,8,G,.4)+T(17.8,16.6,'Interruttore')+T(17.8,20.2,'8,5 × 3,7')
+ +R(8.4,36,10.6,9,G,.4)+T(13.6,39.4,'LiPo')+T(13.6,43.2,'25 × 55')
+ +R(19.5,31,17,28,B)+R(23.5,53.4,9,7.4,M,.8)+T(28,42,'TP4056H')+T(28,46,'17 × 28')+hd(0,40,-4,'40');
+const row=(y,h,s)=>L(41,y,44,y)+L(41,y+h,44,y+h)+T(47,y+h/2+1,s,'var(--ink)',2.7);
+const post=x=>R(x,6.6,2.54,8.5,K,.2)+R(x,15.3,2.54,2.3,'#5b6166',.2);
+$('edge').innerHTML=R(6.5,0,27,5,B)+R(4.3,3.6,18,1.4,K,.2)+R(8.8,.5,9,3.2,M,1.5)+R(9.8,1.4,7,1.4,K,.7)+R(24.5,2,11,3,'#163c7d',.2)
+ +R(0,5,40,1.6,G,.2)+R(0,17.6,40,1.6,G,.2)+post(.95)+post(36.51)+R(7.5,8.1,25,8,M,1)+T(20,13.1,'LiPo','#17191c')
+ +R(3.5,19.2,17,1.6,B,.2)+R(7.5,20.8,9,3.2,M,1.5)+R(8.5,21.7,7,1.4,K,.7)+R(22,19.2,8.5,3.5,M,.3)
+ +vd(0,24.2,-4,'24')+row(0,5,'5')+row(5,1.6,'1,6')+row(6.6,11,'11')+row(17.6,1.6,'1,6')+row(19.2,5,'5');
+const W=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+const bx=(x,y,w,h,f)=>R(x,y,w,h,f,6,'stroke="var(--rule)"');
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`;
+const t=(x,y,s,z=13)=>T(x,y,s,'#fff',z);
+const V='#e5392d',O='#d98200',D='#3b82f6',N='var(--ink)';
+$('wire').innerHTML=W('M95 40H150',V)+W('M95 75H150',N)+W('M300 100V215',V)+W('M212 100V215',N)
+ +W('M30 305V395',D)+W('M75 305V395',D)+W('M330 305V395',D)
+ +W('M120 305V395M120 360H240V395',O)+W('M165 305V395M165 335H285V395',N)+dot(120,360,O)+dot(165,335,N)
+ +bx(5,15,90,85,'#5b6166')+t(42,62,'LiPo',16)+t(83,45,'+',16)+t(83,80,'−',16)
+ +bx(150,10,205,90,B)+t(265,48,'TP4056H',16)+t(168,45,'B+')+t(168,80,'B−')+t(212,92,'OUT−')+t(300,92,'OUT+')
+ +bx(245,135,110,38,'#5b6166')+t(300,159,'Interruttore',14)
+ +bx(5,215,350,90,K)+t(180,264,'ESP32-C3',16)+t(212,234,'GND')+t(300,234,'5V')
+ +[[30,'GPIO6'],[75,'GPIO7'],[120,'3V3'],[165,'GND'],[330,'GPIO5']].map(a=>t(a[0],296,a[1])).join('')
+ +bx(5,395,185,70,B)+t(97,448,'OLED',16)+[[30,'SDA'],[75,'SCL'],[120,'VCC'],[165,'GND']].map(a=>t(a[0],414,a[1])).join('')
+ +bx(215,395,140,70,B)+t(285,448,'TTP223',16)+[[240,'VCC'],[285,'GND'],[330,'I/O']].map(a=>t(a[0],414,a[1])).join('');
+}</script></body></html>

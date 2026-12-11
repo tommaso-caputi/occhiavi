@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disegno quotato Occhiavi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE technical drawing
+   IDEA a workshop wiring sheet, seen from the side you solder
+   PICTURE the two perfboards with every wire routed hole to hole
+   COLOUR white sheet, perfboard green, real wire colours
+   TYPE Barlow, close to DIN drawing lettering; LAYOUT two boards, wire list, then sizes */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141615);--ink:light-dark(#171a19,#eceeed);--mute:light-dark(#555c59,#a9b0ad);--rule:light-dark(#cfd4d2,#3a403d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px max(3vw,16px) 48px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;font-weight:600;margin:44px 0 16px}
+p{margin:0;max-width:68ch;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px;align-items:start}
+figure{margin:0}
+figcaption{font-weight:600;font-size:18px;border-top:2px solid var(--ink);padding-top:8px}
+figcaption span{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+i{display:inline-block;width:22px;height:8px;border-radius:4px;border:1px solid var(--mute);margin-right:8px}
+li{margin:6px 0}ol{margin:0;padding-left:22px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Occhiavi, 32 × 56 × 24 mm</h1>
+<p>Ogni pallino è un foro della millefori, passo 2,54 mm. Segui i nomi stampati sui tuoi moduli: l'ordine dei pin può cambiare.</p>
+<div class="two">
+<figure><figcaption>Basetta fronte, lato saldature<span>Vista da dietro: destra e sinistra sono scambiate</span></figcaption><svg id="solder" viewBox="-6 -8 54 74" role="img" aria-label="Fili tra ESP32-C3, OLED e TTP223 visti dal lato saldature"></svg></figure>
+<figure><figcaption>Basetta retro, lato esterno<span>Caricatore, interruttore e cavi della batteria</span></figcaption><svg id="back" viewBox="-6 -8 54 74" role="img" aria-label="Fili tra TP4056H, interruttore, LiPo ed ESP32"></svg></figure>
+</div>
+<h2>Fili da tagliare</h2>
+<table><thead><tr><th>Filo</th><th>Da</th><th>A</th><th>Lunghezza</th></tr></thead><tbody id="list"></tbody></table>
+<div class="two">
+<figure><figcaption>Fronte, componenti</figcaption><svg id="front" viewBox="-11 -8 54 68" role="img" aria-label="Posizione di OLED, ESP32-C3 e TTP223"></svg></figure>
+<div>
+<figure><figcaption>Dal basso, lato USB-C</figcaption><svg id="edge" viewBox="-11 -3 54 31" role="img" aria-label="Spessori: 5, 1,6, 11, 1,6, 5"></svg></figure>
+<h2 style="margin-top:20px">Ordine di saldatura</h2>
+<ol><li>Fili della basetta fronte, poi prova via USB.</li>
+<li>TP4056H e interruttore sul retro, con l'interruttore spento.</li>
+<li>Filo rosso e filo nero tra le due basette.</li>
+<li>Taglia a filo le saldature interne e coprile con Kapton e plastica rigida.</li>
+<li>Quattro fili rigidi agli angoli, per tenere le basette a 11 mm.</li>
+<li>Batteria per ultima: prima il −, poi il +.</li></ol>
+</div></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const G='#1d6a4b',K='#17191c',B='#1f4fa3',M='#c3c8cc',P=2.54,X=2.03,Y=1.33;
+const RD='#f04438',BK='#0b0c0d',OR='#ffab1a',BL='#4d9bff',WH='#ffffff',VI='#d58bff';
+const R=(x,y,w,h,f,r=.6,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const T=(x,y,s,f='#fff',z=2.3,a='middle',e='')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="500" text-anchor="${a}" fill="${f}" ${e}>${s}</text>`;
+const V=(x,y,s,a)=>T(x+.8,y,s,'var(--ink)',2.2,a,`transform="rotate(-90 ${x+.8} ${y})"`);
+const L=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width=".25"/>`;
+const W=(d,c)=>`<path d="${d}" fill="none" stroke="${c===BK?'#cfe3d8':'#0c2e20'}" stroke-width="1.35" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width=".85" stroke-linejoin="round"/>`;
+const pad=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="1.05" fill="${c}" stroke="#fff" stroke-width=".3"/>`;
+const ghost=(x,y,w,h)=>R(x,y,w,h,'#fff',.8,'fill-opacity=".1" stroke="#fff" stroke-opacity=".55" stroke-width=".25" stroke-dasharray="1 .8"');
+const board=()=>{let s=R(0,0,32,56,G,1);
+ for(let r=0;r<22;r++)for(let c=0;c<12;c++)s+=`<circle cx="${X+c*P}" cy="${Y+r*P}" r=".55" fill="#b99a55"/><circle cx="${X+c*P}" cy="${Y+r*P}" r=".28" fill="#10382a"/>`;
+ for(const x of [X,X+11*P])for(const y of [Y,Y+21*P])s+=`<circle cx="${x}" cy="${y}" r="1" fill="${M}"/>`;return s};
+const tag=(x,y,s,w)=>R(x-w/2,y-2,w,2.9,G,.4)+T(x,y,s);
+
+// fronte, lato saldature
+const r=n=>Y+n*P,c=n=>X+n*P;
+$('solder').innerHTML=board()+ghost(2.5,2.4,27,28)+ghost(13.35,32,18,22.5)+ghost(1.6,36,11,15)
+ +W(`M${c(6)} ${r(1)}V.8H${c(1)}V${r(19)}`,OR)+W(`M${c(7)} ${r(1)}V2H${c(3)}V${r(19)}`,BK)
+ +W(`M${c(11)} ${r(19)}H27.8V9H${c(7)}V${r(1)}`,BK)+W(`M${c(11)} ${r(18)}H26V11.5H${c(6)}V${r(1)}`,OR)
+ +W(`M${c(5)} ${r(18)}H16.9V14H${c(5)}V${r(1)}`,WH)+W(`M${c(5)} ${r(19)}H${c(4)}V${r(1)}`,BL)
+ +W(`M${c(11)} ${r(16)}H24.2V54H${c(2)}V${r(19)}`,VI)
+ +tag(21.4,21,'OLED',7)+tag(21.8,37,'ESP32',6.6)
+ +pad(c(4),r(1),BL)+pad(c(5),r(1),WH)+pad(c(6),r(1),OR)+pad(c(7),r(1),BK)
+ +pad(c(11),r(20),RD)+pad(c(11),r(19),BK)+pad(c(11),r(18),OR)+pad(c(11),r(16),VI)
+ +pad(c(5),r(19),BL)+pad(c(5),r(18),WH)+pad(c(1),r(19),OR)+pad(c(2),r(19),VI)+pad(c(3),r(19),BK)
+ +R(16.1,48.4,6.4,2.5,G,.3)+T(16.4,50.4,'GPIO6','#fff',2.1,'start')+R(17.6,45.7,6,2.5,G,.3)+T(17.7,47.7,'GPIO7','#fff',2.1,'start')
+ +V(c(4),-1,'SDA','start')+V(c(5),-1,'SCL','start')+V(c(6),-1,'VCC','start')+V(c(7),-1,'GND','start')
+ +V(c(1),57,'VCC','end')+V(c(2),57,'I/O','end')+V(c(3),57,'GND','end')+T(14.5,60,'TTP223','var(--ink)',2.3,'start')
+ +T(33,r(20)+.8,'5V, dal retro','var(--ink)',2.2,'start')+T(33,r(19)+.8,'GND, dal retro','var(--ink)',2.2,'start')
+ +T(33,r(18)+.8,'3V3','var(--ink)',2.2,'start')+T(33,r(16)+.8,'GPIO3','var(--ink)',2.2,'start');
+
+// retro, lato esterno
+$('back').innerHTML=board()+R(2.9,7.1,8.5,3.7,M,.3)+R(7.5,27.5,17,28,B)+R(11.5,50,9,7,M,.8)
+ +W(`M8.9 29.5V20H${c(2)}V${r(3)}`,RD)+W('M13.3 29.5V-3',RD)+W('M18.7 29.5V-3',BK)
+ +W(`M${c(3)} ${r(3)}V4.5H26.6V${r(20)}H35`,RD)+W(`M23.1 29.5V24H28.6V${r(19)}H35`,BK)
+ +pad(c(1),r(3),M)+pad(c(2),r(3),RD)+pad(c(3),r(3),RD)
+ +pad(8.9,29.5,RD)+pad(13.3,29.5,RD)+pad(18.7,29.5,BK)+pad(23.1,29.5,BK)
+ +T(10,33.4,'OUT+','#fff',1.9)+T(13.9,33.4,'B+','#fff',1.9)+T(18.1,33.4,'B−','#fff',1.9)+T(22,33.4,'OUT−','#fff',1.9)
+ +T(16,42,'TP4056H','#fff',2.6)+R(2.7,11.6,2.9,13,G,.4)+T(4.9,18,'Interruttore','#fff',2.2,'middle','transform="rotate(-90 4.9 18)"')
+ +T(12.6,-4,'LiPo +','var(--ink)',2.3,'end')+T(19.4,-4,'LiPo −','var(--ink)',2.3,'start')
+ +T(36,r(20)+.8,'a 5V ESP','var(--ink)',2.2,'start')+T(36,r(19)+.8,'a GND ESP','var(--ink)',2.2,'start');
+
+// fronte, componenti
+const hd=(a,b,y,s)=>L(a,y,b,y)+L(a,y-1.2,a,y+3)+L(b,y-1.2,b,y+3)+T((a+b)/2,y-1.3,s,'var(--ink)',3);
+const vd=(a,b,x,s)=>L(x,a,x,b)+L(x-1.2,a,x+3,a)+L(x-1.2,b,x+3,b)+T(x-1.4,(a+b)/2,s,'var(--ink)',3,'middle',`transform="rotate(-90 ${x-1.4} ${(a+b)/2})"`);
+$('front').innerHTML=board()+R(2.5,2.4,27,28,B)+R(3,6.7,26,18,K,.3)+R(7.5,9.2,6.5,9,'#fff',1.6)+R(18,9.2,6.5,9,'#fff',1.6)+T(16,23,'OLED')+T(16,28.6,'27 × 28')
+ +R(.65,32,18,22.5,K)+R(5.15,49,9,6.5,M,.8)+T(9.65,40,'ESP32-C3')+T(9.65,44,'18 × 22,5')+R(19.4,36,11,15,B)+T(24.9,43,'TTP223')+T(24.9,47,'11 × 15')
+ +hd(0,32,-4,'32')+vd(0,56,-4,'56');
+const row=(y,h,s)=>L(33,y,36,y)+L(33,y+h,36,y+h)+T(39,y+h/2+.8,s,'var(--ink)',2.4);
+$('edge').innerHTML=R(2.5,0,27,5,B)+R(.65,3.6,18,1.4,K,.2)+R(5.15,.5,9,3.2,M,1.5)+R(6.15,1.4,7,1.4,K,.7)+R(19.4,2,11,3,'#163c7d',.2)
+ +R(1.6,5,.9,14.2,M,0)+R(29.5,5,.9,14.2,M,0)+R(0,5,32,1.6,G,.2)+R(0,17.6,32,1.6,G,.2)+R(3.5,8.1,25,8,M,1)+T(16,13,'LiPo 25 × 55 × 8',K)
+ +R(7.5,19.2,17,1.6,B,.2)+R(11.5,20.8,9,3.2,M,1.5)+R(12.5,21.7,7,1.4,K,.7)+R(20.6,19.2,8.5,1.5,M,.3)
+ +vd(0,24.2,-4,'24')+row(0,5,'5')+row(5,1.6,'1,6')+row(6.6,11,'11')+row(17.6,1.6,'1,6')+row(19.2,5,'5');
+
+$('list').innerHTML=[[BK,'Nero','ESP32 GND','OLED GND','7 cm'],[OR,'Arancio','ESP32 3V3','OLED VCC','7 cm'],[BK,'Nero','OLED GND','TTP223 GND','7 cm'],[OR,'Arancio','OLED VCC','TTP223 VCC','8 cm'],
+[BL,'Blu','ESP32 GPIO6','OLED SDA','6 cm'],[WH,'Bianco','ESP32 GPIO7','OLED SCL','6 cm'],[VI,'Viola','ESP32 GPIO3','TTP223 I/O','5 cm'],
+[RD,'Rosso','TP4056H OUT+','Interruttore, pin centrale','4 cm'],[RD,'Rosso','Interruttore, pin laterale','ESP32 5V','11 cm'],[BK,'Nero','TP4056H OUT−','ESP32 GND','7 cm'],
+[RD,'Rosso','LiPo +','TP4056H B+','suo cavo'],[BK,'Nero','LiPo −','TP4056H B−','suo cavo']].map(a=>`<tr><td><i style="background:${a[0]}"></i>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join('');
+}</script></body></html>

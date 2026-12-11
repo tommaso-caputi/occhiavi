@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# file temporanei e risultati di KiCad
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+pcb/*/drc.txt
+pcb/*/erc.txt
+pcb/*/gerber/
